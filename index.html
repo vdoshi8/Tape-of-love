@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tape of Love • Send Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-retro" style="background:#F7F2EF">
+  <div class="app-bg" id="appBg" aria-hidden="true"></div>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <section class="creator" id="creator">
+      <h1 class="title animate-in">TAPE OF LOVE</h1>
+
+      <form class="form card-paper animate-in" id="form">
+        <div class="field">
+          <label for="spotify" class="label-handwritten">Spotify song link</label>
+          <input type="url" id="spotify" name="spotify" placeholder="https://open.spotify.com/track/..." required aria-label="Spotify track URL">
+        </div>
+
+        <div class="field">
+          <label for="message" class="label-handwritten">Write a love note <span class="optional">(optional, max 120 chars)</span></label>
+          <textarea id="message" name="message" rows="2" maxlength="120" placeholder="" aria-label="Love note"></textarea>
+          <span class="char-count"><span id="charCount">0</span>/120</span>
+        </div>
+
+        <div class="field field-cassette-color">
+          <label for="cassette" class="label-handwritten">Cassette color</label>
+          <div class="cassette-colors" role="group" aria-label="Cassette color">
+            <button type="button" class="color-swatch" data-cassette="cream" title="Classic Cream" style="background:#e8e4df"></button>
+            <button type="button" class="color-swatch" data-cassette="blush" title="Blush Pink" style="background:#d4a5a5"></button>
+            <button type="button" class="color-swatch" data-cassette="brown" title="Vintage Brown" style="background:#8b7355"></button>
+            <button type="button" class="color-swatch" data-cassette="grey" title="Slate Grey" style="background:#6b7280"></button>
+          </div>
+          <input type="hidden" id="cassette" name="cassette" value="cream">
+        </div>
+
+        <button type="submit" class="btn btn-romantic">Generate Tape</button>
+      </form>
+    </section>
+
+    <section class="tape-view" id="tapeView">
+      <a href="#" class="back-link" id="backLink" aria-label="Back to create another tape">
+        <span class="back-chevron">‹</span> Back
+      </a>
+
+      <div class="tape-container" id="tapeContainer">
+        <div class="result-centerpiece">
+          <div class="cassette-wrapper animate-in" role="button" tabindex="0" title="Click to play" aria-label="Click cassette to play or pause">
+            <div class="cassette-glow" id="cassetteGlow"></div>
+            <div class="cassette cassette-straight" id="cassetteDisplay">
+              <img class="cassette-img" id="cassetteImg" src="assets/cassette-real.png" alt="Cassette" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" onload="if(this.naturalWidth){this.nextElementSibling.style.display='none';this.style.display='block';}">
+              <div class="cassette-svg" id="cassetteSvg" style="display:none"></div>
+            </div>
+          </div>
+
+          <div class="message-label-wrap animate-in" id="messageLabelWrap">
+            <div class="message-label" id="messageLabel">
+              <span class="stamp-icon" aria-hidden="true">♥</span>
+              <p class="message-text" id="loveNoteText"></p>
+            </div>
+          </div>
+
+          <div class="result-player-section animate-in">
+            <a href="#" class="save-spotify" id="saveSpotify" target="_blank" rel="noopener">Save on Spotify</a>
+            <div class="share-section">
+              <div class="share-btn-wrap">
+                <button type="button" class="btn btn-share" id="copyBtn" aria-label="Copy link">Share</button>
+                <span class="copy-tooltip" id="copyTooltip"></span>
+              </div>
+              <input type="text" class="share-url visually-hidden" id="shareUrl" readonly aria-label="Share URL">
+              <a href="#" class="edit-link" id="editLink">Edit</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="spotifyEmbed" class="spotify-embed-hidden" aria-hidden="true"></div>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script src="script.js"></script>
+</body>
+</html>
